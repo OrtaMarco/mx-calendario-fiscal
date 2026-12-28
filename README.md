@@ -33,7 +33,7 @@ that I found covers CFF 12 + RMF + recurring tax due dates.
 npm install mx-calendario-fiscal
 ```
 
-Node ≥ 18. ESM and CommonJS. Types included. Not yet published to npm.
+Node ≥ 18. ESM and CommonJS. Types included.
 
 ## Usage
 

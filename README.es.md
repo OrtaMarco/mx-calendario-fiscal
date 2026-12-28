@@ -30,7 +30,7 @@ La librería mantiene esos conjuntos separados y te dice *por qué* un día es i
 npm install mx-calendario-fiscal
 ```
 
-Node ≥ 18, ESM y CommonJS, con tipos. Aún no publicado en npm.
+Node ≥ 18, ESM y CommonJS, con tipos.
 
 ## Uso
 

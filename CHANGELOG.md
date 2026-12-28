@@ -3,7 +3,7 @@
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y
 [Semantic Versioning](https://semver.org/lang/es/).
 
-## [0.1.0] - Sin publicar
+## [0.1.0] - 2026-12-27
 
 ### Añadido
 
