@@ -63,11 +63,15 @@ describe('vencimiento mensual del día 17', () => {
     assert.equal(monthlyDueDate({ obligation: 'diot', period: '2026-12' }).nominal, '2027-01-17');
   });
 
-  it('el pago provisional de diciembre no existe', () => {
-    assert.throws(
-      () => monthlyDueDate({ obligation: 'isr-pagos-provisionales-pf', period: '2025-12' }),
-      /diciembre/,
-    );
+  it('conserva el pago provisional de diciembre además de la anual', () => {
+    for (const obligation of ['isr-pagos-provisionales-pf', 'isr-pagos-provisionales-pm'] as const) {
+      const payment = monthlyDueDate({ obligation, period: '2025-12' });
+      assert.equal(payment.nominal, '2026-01-17');
+      assert.equal(payment.due, '2026-01-19');
+      const cal = fiscalCalendar(2026, { obligations: [obligation] });
+      assert.equal(cal.filter((d) => d.obligation === obligation).length, 12);
+      assert.ok(cal.some((d) => d.obligation === obligation && d.period === '2025-12'));
+    }
   });
 
   it('rechaza periodos y obligaciones inválidos', () => {
@@ -152,10 +156,10 @@ describe('declaración anual', () => {
 });
 
 describe('fiscalCalendar', () => {
-  it('2026 trae 60 vencimientos, ordenados, todos en día hábil de presentación', () => {
+  it('2026 trae 62 vencimientos, ordenados, todos en día hábil de presentación', () => {
     const cal = fiscalCalendar(2026);
-    // retenciones + IVA + DIOT: 12 c/u; provisionales PM y PF: 11 c/u; 2 anuales.
-    assert.equal(cal.length, 3 * 12 + 2 * 11 + 2);
+    // Cinco obligaciones mensuales y dos anuales.
+    assert.equal(cal.length, 5 * 12 + 2);
     const sorted = [...cal].sort((a, b) => a.due.localeCompare(b.due));
     assert.deepEqual(
       cal.map((c) => c.due),

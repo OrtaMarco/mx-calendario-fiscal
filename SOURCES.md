@@ -1,7 +1,7 @@
 # Fuentes y fundamento
 
 Cada regla y cada fecha de `src/data/*.ts` descansa en una fuente primaria. Todas las URL de
-esta página se descargaron y leyeron el 2026-10-06; lo que no se pudo verificar está en
+esta página se consultaron inicialmente el 2026-10-06. El 2026-12-27 se revisaron la quinta modificación de la RMF y los artículos 14 y 106 de la LISR. Lo pendiente está en
 [Pendientes](#pendientes-todoverificar) y **no** forma parte del comportamiento por defecto.
 
 ## Reglas de ley
@@ -33,6 +33,7 @@ paquete mantiene dos conjuntos separados.
 | 2025-12-18 a 2026-01-02 | "El segundo periodo general de vacaciones de 2025, comprende del 18 de diciembre de 2025 al 2 de enero de 2026." | [RMF 2026, regla 2.1.6, fr. I, DOF 28-12-2025](https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf) |
 | 2026-04-02 y 2026-04-03 | "Son días inhábiles para el SAT el 2 y 3 de abril de 2026." | [RMF 2026, regla 2.1.6, fr. II](https://dof.gob.mx/2025/SHCP/SHCP_281225_01.pdf) |
 | 2026-07-20 a 2026-07-31 | "El primer periodo general de vacaciones de 2026, comprende del 20 al 31 de julio de 2026." | [Primera Resolución de Modificaciones a la RMF 2026, DOF 09-07-2026](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/1aRM_RMF2026.pdf) |
+| 2026-12-18 a 2027-01-04 | Segundo periodo general de vacaciones de 2026 | [Quinta Resolución de Modificaciones a la RMF 2026, regla 2.1.6, fr. IV, DOF 17-12-2026](https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/5aRM_RMF2026_DOF-17122026.pdf) |
 
 La regla añade que en esos días no se computan plazos y términos legales en los actos,
 trámites y procedimientos ante las unidades administrativas del SAT.
@@ -46,6 +47,14 @@ trámites y procedimientos ante las unidades administrativas del SAT.
   `TODO(verificar)` abajo.
 - **Años sin RMF publicada (2027):** se calculan los días de ley y se marcan
   `projected: true`; no se inventan días inhábiles ni vacaciones de la RMF.
+
+La RMF 2026 confirma las vacaciones hasta el 4 de enero de 2027 inclusive. Esas entradas
+llevan `projected: false` aunque los días de ley de 2027 sigan proyectados.
+
+Los pagos provisionales mensuales incluyen diciembre y se calculan por separado de la anual
+([LISR art. 14](https://wwwmat.sat.gob.mx/articulo/36326/articulo-14) y
+[art. 106](https://wwwmat.sat.gob.mx/articulo/36658/articulo-106)). La selección de obligaciones
+según el régimen corresponde al usuario.
 
 ## Pendientes (`TODO(verificar)`)
 
@@ -66,7 +75,7 @@ Nada de esto se incluye en el comportamiento por defecto.
 3. **Segundo periodo general de vacaciones 2024 (dic. 2024 – ene. 2025).** No está en el
    texto de la RMF 2025 incorporado; solo afecta trámites del 2 de enero de 2025.
    `TODO(verificar)` en la RMF 2024.
-4. **Vacaciones de diciembre de 2026 y cualquier día inhábil de 2027:** aún no publicados
+4. **Días adicionales de la RMF 2027:** aún no publicados
    en las fuentes incorporadas. Cuando la RMF 2027 y su regla 2.1.6 se publiquen, hay que
    añadirlos a `src/data/rmf.ts` y subir `LAST_PUBLISHED_RMF_YEAR`.
 5. **LFT art. 74, fr. IX (jornadas electorales ordinarias):** depende de las leyes

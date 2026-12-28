@@ -116,6 +116,8 @@ For later years the library applies the fixed statutory rules and marks results
 `projected: true`: the RMF for that year may still add non-working days or vacation
 periods. The library never invents vacations that the SAT has not published.
 
+Confirmed SAT vacation days through January 4, 2027 retain `projected: false`. December ISR provisional payments are included separately from the annual return.
+
 ## What it does *not* do
 
 - Decide whether you are obliged to file, or under which regime (RESICO, bimonthly, etc.).

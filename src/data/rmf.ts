@@ -19,8 +19,7 @@ export interface RmfEntry {
  *
  * Sin publicar / sin verificar (por eso NO están aquí, ver SOURCES.md):
  * - Segundo periodo general de vacaciones 2024 (diciembre 2024 – enero 2025).
- * - Segundo periodo general de vacaciones 2026 (diciembre 2026 – enero 2027).
- * - Cualquier día inhábil de 2027.
+ * - Días adicionales que establezca la RMF 2027.
  */
 export const RMF_ENTRIES: readonly RmfEntry[] = [
   {
@@ -62,5 +61,13 @@ export const RMF_ENTRIES: readonly RmfEntry[] = [
     name: 'Primer periodo general de vacaciones 2026',
     fundamento: 'RMF 2026, regla 2.1.6, fr. III (1.ª Resolución de Modificaciones)',
     source: SOURCES.rmf2026Mod1,
+  },
+  {
+    from: '2026-12-18',
+    to: '2027-01-04',
+    kind: 'sat-vacation',
+    name: 'Segundo periodo general de vacaciones 2026',
+    fundamento: 'RMF 2026, regla 2.1.6, fr. IV (5.ª Resolución de Modificaciones)',
+    source: SOURCES.rmf2026Mod5,
   },
 ];

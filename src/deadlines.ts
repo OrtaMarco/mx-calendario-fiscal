@@ -8,33 +8,24 @@ const FRIDAY = 5;
 interface Rule {
   fundamento: string;
   source: Source;
-  /** Meses del periodo (1–12) en que la obligación existe. */
-  months: readonly number[];
 }
-
-const ALL_MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
-// El pago provisional de diciembre no existe: se sustituye por la declaración anual.
-const JAN_TO_NOV = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] as const;
 
 /** Todas vencen "a más tardar el día 17 del mes inmediato posterior". */
 const MONTHLY: Record<MonthlyObligation, Rule> = {
   'isr-pagos-provisionales-pm': {
     fundamento: 'LISR art. 14, párr. 1',
     source: SOURCES.lisr,
-    months: JAN_TO_NOV,
   },
   'isr-pagos-provisionales-pf': {
     fundamento: 'LISR art. 106, párr. 1',
     source: SOURCES.lisr,
-    months: JAN_TO_NOV,
   },
   'isr-retenciones': {
     fundamento: 'LISR art. 96, último párr.',
     source: SOURCES.lisr,
-    months: ALL_MONTHS,
   },
-  iva: { fundamento: 'LIVA art. 5o.-D, último párr.', source: SOURCES.liva, months: ALL_MONTHS },
-  diot: { fundamento: 'LIVA art. 32, fr. VIII', source: SOURCES.liva, months: ALL_MONTHS },
+  iva: { fundamento: 'LIVA art. 5o.-D, último párr.', source: SOURCES.liva },
+  diot: { fundamento: 'LIVA art. 32, fr. VIII', source: SOURCES.liva },
 };
 
 export const MONTHLY_OBLIGATIONS = Object.keys(MONTHLY) as MonthlyObligation[];
@@ -98,12 +89,6 @@ export function monthlyDueDate(
   const rule = MONTHLY[args.obligation];
   if (!rule) throw new RangeError(`Obligación desconocida "${String(args.obligation)}"`);
   const { y, m } = parsePeriod(args.period);
-  if (!rule.months.includes(m)) {
-    throw new RangeError(
-      `"${args.obligation}" no tiene pago mensual para el periodo ${args.period}: ` +
-        'el pago provisional de diciembre se sustituye por la declaración anual',
-    );
-  }
   const nominal = toIso(m === 12 ? { y: y + 1, m: 1, d: 17 } : { y, m: m + 1, d: 17 });
   return resolve(
     {
@@ -168,8 +153,6 @@ export function fiscalCalendar(year: number, options: FiscalCalendarOptions = {}
     for (let m = 1; m <= 12; m += 1) {
       // Vence en `year` el periodo del mes anterior (diciembre viene del año previo).
       const period = m === 1 ? `${year - 1}-12` : `${year}-${String(m - 1).padStart(2, '0')}`;
-      const periodMonth = m === 1 ? 12 : m - 1;
-      if (!MONTHLY[obligation].months.includes(periodMonth)) continue;
       out.push(monthlyDueDate({ obligation, period }, options));
     }
   }

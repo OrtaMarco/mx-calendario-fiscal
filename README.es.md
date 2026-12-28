@@ -60,6 +60,8 @@ al siguiente día hábil (CFF art. 12, párr. 5).
 La tabla de funciones y las reglas de fechas proyectadas están en el
 [README en inglés](README.md#api).
 
+Las vacaciones confirmadas del SAT hasta el 4 de enero de 2027 conservan `projected: false`. El calendario incluye los pagos provisionales de ISR de diciembre por separado de la anual.
+
 ## Lo que no hace
 
 - Decidir si estás obligado a presentar ni bajo qué régimen.

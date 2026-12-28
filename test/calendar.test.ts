@@ -147,8 +147,21 @@ describe('proyección por año', () => {
     assert.ok(d2027.some((d) => d.date === '2027-02-01'));
   });
 
-  it('no inventa vacaciones de 2027 ni de diciembre de 2026', () => {
-    assert.equal(isBusinessDay('2026-12-21'), true);
+  it('aplica el segundo periodo de 2026 a trámites, incluso en enero de 2027', () => {
+    assert.equal(isBusinessDay('2026-12-17'), true);
+    for (const date of ['2026-12-18', '2026-12-21', '2027-01-04']) {
+      assert.equal(isBusinessDay(date), false);
+      assert.equal(isBusinessDay(date, { purpose: 'filing' }), true);
+      const [reason] = whyNotBusinessDay(date);
+      assert.equal(reason?.kind, 'sat-vacation');
+      assert.equal(reason?.projected, false);
+      assert.match(reason!.source.url, /5aRM_RMF2026_DOF-17122026/);
+    }
+    assert.equal(nextBusinessDay('2026-12-18'), '2027-01-05');
+    assert.equal(isBusinessDay('2027-01-05'), true);
+  });
+
+  it('no inventa vacaciones adicionales de 2027', () => {
     assert.equal(isBusinessDay('2027-07-20'), true);
   });
 });

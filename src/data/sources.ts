@@ -2,7 +2,7 @@ import type { Source } from '../types.js';
 
 /**
  * Fuentes primarias. Todas las URL se descargaron y leyeron al construir el paquete
- * (2026-10-06); ver SOURCES.md para el texto citado y lo que quedó sin verificar.
+ * (2026-10-06, actualización parcial el 2026-12-27); ver SOURCES.md para el texto citado y lo que quedó sin verificar.
  */
 export const SOURCES = {
   cff: {
@@ -36,6 +36,10 @@ export const SOURCES = {
   rmf2026Mod1: {
     label: 'Primera Resolución de Modificaciones a la RMF 2026 (DOF 09-07-2026), regla 2.1.6',
     url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/1aRM_RMF2026.pdf',
+  },
+  rmf2026Mod5: {
+    label: 'Quinta Resolución de Modificaciones a la RMF 2026 (DOF 17-12-2026), regla 2.1.6, fr. IV',
+    url: 'https://www.sat.gob.mx/minisitio/NormatividadRMFyRGCE/documentos2026/rmf/rmf/5aRM_RMF2026_DOF-17122026.pdf',
   },
 } as const satisfies Record<string, Source>;
 
